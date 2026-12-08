@@ -1,0 +1,7 @@
+# tajne hodnoty nikdy do Gitu
+.env
+*.pem
+# zalohy databazi obsahuji osobni udaje
+backups/
+*.sql
+*.sql.gz
