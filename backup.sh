@@ -21,3 +21,6 @@ rclone delete googledrive:n8n-backups --min-age 30d
 
 # 4) zaznam o uspechu (pozdeji ho bude hlidat health check)
 echo "$(date -Iseconds) OK" >> "$SLOZKA/backup.log"
+
+# 5) zapis uspesne zalohy do DB monitoring (hlida health check v n8n)
+docker compose exec -T postgres psql -U n8n -d monitoring -c "INSERT INTO zalohy DEFAULT VALUES;"
